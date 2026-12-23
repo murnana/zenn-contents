@@ -55,4 +55,4 @@ npm ci
 - Triggers on `.md`, package, workflow, `.npmrc`, and `.textlintrc` changes
 - Runs textlint on Node.js 26 (`actions/setup-node` + `npm ci`)
 - Uses reviewdog for PR comments
-- Actions pinned to commit SHA for supply chain security
+- Actions are pinned to commit SHA by `.github/workflows/actions.lock` for supply chain security; after adding or removing a `uses:`, run `gh actions-lock` (never edit the lockfile by hand)
