@@ -5,7 +5,6 @@
   "showUnsupportedFiles": true,
   "attachmentFolderPath": "articles",
   "userIgnoreFilters": [
-    ".devcontainer/",
     ".github/",
     ".vscode/",
     "node_modules/",

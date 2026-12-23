@@ -43,30 +43,16 @@ npx textlint -f checkstyle './{articles,books}/*.md'
 
 ## Development Environment
 
-Dev Container configuration is at `.devcontainer/devcontainer.json`.
+Runs directly on the host. Requires Node.js (CI uses 26).
 
-**Features:**
-- Node.js 22 (Debian Bookworm)
-- Claude Code CLI integrated (AI writing assistance)
-- VS Code extensions:
-  - `zenn.zenn-preview` (real-time preview)
-  - `yzhang.markdown-all-in-one` (Markdown editing support)
-  - `Anthropic.claude-code` (AI integration)
-- Claude authentication credentials auto-mounted
-- Security hardening (non-root execution, capability restrictions)
-
-**Usage:**
 ```bash
-# Open in VS Code
-code .
-# Command Palette (Ctrl+Shift+P)
-# Select "Dev Containers: Reopen in Container"
+npm ci
 ```
 
 ## CI/CD
 
 `proofreading.yml` workflow on PRs to `main`:
-- Triggers on `.md`, package, workflow changes, and `.devcontainer/` changes
-- Runs textlint in Dev Container (`.devcontainer/devcontainer.json`)
+- Triggers on `.md`, package, workflow, `.npmrc`, and `.textlintrc` changes
+- Runs textlint on Node.js 26 (`actions/setup-node` + `npm ci`)
 - Uses reviewdog for PR comments
 - Actions pinned to commit SHA for supply chain security
